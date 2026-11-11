@@ -1,0 +1,17 @@
+### Chat (run twice with the same session_id to see memory)
+POST http://localhost:8000/chat
+Content-Type: application/json
+
+{"session_id": "demo", "message": "How should pods on EKS access S3?"}
+
+### Generate Terraform
+POST http://localhost:8000/generate/terraform
+Content-Type: application/json
+
+{"description": "Private S3 bucket for application logs in prod, with versioning and KMS encryption"}
+
+### Deployment docs
+POST http://localhost:8000/generate/deployment-docs
+Content-Type: application/json
+
+{"service_name": "orders-api", "details": "FastAPI app, Docker image in ECR, deployed to EKS namespace orders via Helm, env vars DB_URL and REDIS_URL, health check /health"}
